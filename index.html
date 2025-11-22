@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Interaktif TCP/IP Lengkap</title>
+    <style>
+        body {font-family: Arial, sans-serif; margin:0; background:#f8f9fc; color:#333; line-height:1.6;}
+        header {background:#2c3e50; color:white; padding:15px 0; position:fixed; width:100%; top:0; z-index:1000; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+        nav ul {list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; justify-content:center;}
+        nav ul li {margin:8px 12px;}
+        nav ul li a {color:white; text-decoration:none; font-weight:bold; padding:8px 12px; border-radius:4px; transition:0.3s;}
+        nav ul li a:hover {background:#3498db; color:white;}
+        section {padding:90px 20px 50px; max-width:1200px; margin:0 auto;}
+        h1, h2 {color:#2c3e50;}
+        .card {background:white; padding:25px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1); margin:25px 0;}
+        button {background:#3498db; color:white; border:none; padding:10px 18px; border-radius:6px; cursor:pointer; font-weight:bold; transition:0.3s;}
+        button:hover {background:#2980b9;}
+        .progress-bar {height:25px; background:#ecf0f1; border-radius:12px; overflow:hidden; margin:20px 0;}
+        .progress-fill {height:100%; background:#3498db; width:0%; transition:width 0.8s;}
+        .sim-box {background:#ecf0f1; padding:20px; border-radius:8px; min-height:120px; margin:15px 0; font-family:monospace; white-space:pre-line;}
+        .step-btn {background:#27ae60; margin-right:8px; margin-bottom:8px;}
+        .reset-btn {background:#c0392b;}
+        .quiz-options label {display:block; margin:10px 0; padding:10px; background:#f1f1f1; border-radius:6px; cursor:pointer;}
+        .quiz-options label:hover {background:#ddd;}
+        .explanation {margin-top:10px; padding:15px; background:#e8f8ff; border-left:5px solid #3498db; display:none;}
+        .correct {color:#27ae60; font-weight:bold;}
+        .wrong {color:#c0392b; font-weight:bold;}
+
+        /* Animasi kabel berdenyut */
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+pre { font-family: 'Courier New', monospace; white-space: pre; margin: 0; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="#intro">Pengenalan</a></li>
+            <li><a href="#model">Model TCP/IP</a></li>
+            <li><a href="#link">Link Layer</a></li>
+            <li><a href="#internet">Internet Layer</a></li>
+            <li><a href="#transport">Transport Layer</a></li>
+            <li><a href="#application">Application Layer</a></li>
+            <li><a href="#quiz">Quiz (12 Soal)</a></li>
+            <li><a href="#progress">Progres</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="intro">
+    <h1>Pembelajaran Interaktif TCP/IP – Versi Lengkap</h1>
+    <div class="card">
+        <p>Selamat datang! Website ini mengajarkan TCP/IP secara interaktif dalam satu halaman. Navigasi lewat header tetap (fixed). Progres Anda disimpan otomatis di browser (LocalStorage).</p>
+        <button onclick="markAsRead('intro')">Tandai Intro sebagai Dibaca</button>
+    </div>
+</section>
+
+<section id="model">
+    <h2>Model TCP/IP (4 Lapisan)</h2>
+    <div class="card">
+        <p>Berbeda dengan model OSI 7 lapisan, TCP/IP hanya memiliki 4 lapisan praktis:</p>
+        <ol>
+            <li><strong>Application Layer</strong></li>
+            <li><strong>Transport Layer</strong></li>
+            <li><strong>Internet Layer</strong></li>
+            <li><strong>Link Layer</strong></li>
+        </ol>
+        <button onclick="markAsRead('model')">Tandai sebagai Dibaca</button>
+    </div>
+</section>
+
+<section id="link">
+    <h2>Link Layer – Simulasi Ethernet Frame</h2>
+    <div class="card">
+        <p>Lapisan ini mengemas data menjadi <strong>frame</strong> dan mengirimkannya lewat media fisik (Ethernet, Wi-Fi, dll).</p>
+        <div class="sim-box" id="link-sim">Klik “Mulai Simulasi” untuk melihat proses enkapsulasi frame.</div>
+        <button class="step-btn" onclick="linkStep(1)">Mulai Simulasi</button>
+        <button class="step-btn" onclick="linkStep(2)">Kirim Frame</button>
+        <button class="reset-btn" onclick="resetSim('link-sim')">Reset</button>
+        <br><br><button onclick="markAsRead('link')">Tandai Link Layer Selesai</button>
+    </div>
+</section>
+
+<section id="internet">
+    <h2>Internet Layer – Simulasi Perjalanan Paket IP</h2>
+    <div class="card">
+        <p>IP bertugas merutekan paket dari sumber ke tujuan, mungkin melalui banyak router. Setiap hop mengurangi TTL.</p>
+        <div class="sim-box" id="ip-sim">Klik tombol langkah demi langkah.</div>
+        <button class="step-btn" onclick="ipStep(1)">Paket Dibuat (Src 192.168.1.10 → Dest 8.8.8.8)</button>
+        <button class="step-btn" onclick="ipStep(2)">Router 1 (TTL 64 → 63)</button>
+        <button class="step-btn" onclick="ipStep(3)">Router 2 (TTL 63 → 62)</button>
+        <button class="step-btn" onclick="ipStep(4)">Sampai Tujuan</button>
+        <button class="reset-btn" onclick="resetSim('ip-sim')">Reset</button>
+        <br><br><button onclick="markAsRead('internet')">Tandai Internet Layer Selesai</button>
+    </div>
+</section>
+
+<section id="transport">
+    <h2>Transport Layer – Simulasi TCP Full Cycle</h2>
+    <div class="card">
+        <p>TCP adalah protokol connection-oriented yang menjamin pengiriman data secara berurutan dan andal.</p>
+        <div class="sim-box" id="tcp-sim">Klik tombol untuk melihat alur TCP secara urut.</div>
+        <button class="step-btn" onclick="tcpStep(1)">1)">1. SYN</button>
+        <button class="step-btn" onclick="tcpStep(2)">2. SYN-ACK</button>
+        <button class="step-btn" onclick="tcpStep(3)">3. ACK (Koneksi Terbentuk)</button>
+        <button class="step-btn" onclick="tcpStep(4)">Kirim Data</button>
+        <button class="step-btn" onclick="tcpStep(5)">FIN dari Client</button>
+        <button class="step-btn" onclick="tcpStep(6)">ACK + FIN dari Server</button>
+        <button class="step-btn" onclick="tcpStep(7)">ACK Akhir → Koneksi Ditutup</button>
+        <button class="reset-btn" onclick="resetSim('tcp-sim')">Reset</button>
+        <br><br><button onclick="markAsRead('transport')">Tandai Transport Layer Selesai</button>
+    </div>
+</section>
+
+<section id="application">
+    <h2>Application Layer – Simulasi HTTP/HTTPS</h2>
+    <div class="card">
+        <p>Contoh paling umum: browser mengirim request HTTP ke server web.</p>
+        <div class="sim-box" id="http-sim"></div>
+        <button class="step-btn" onclick="httpStep(1)">GET /index.html HTTP/1.1</button>
+        <button class="step-btn" onclick="httpStep(2)">Server → 200 OK + HTML</button>
+        <button class="reset-btn" onclick="resetSim('http-sim')">Reset</button>
+        <br><br><button onclick="markAsRead('application')">Tandai Application Layer Selesai</button>
+    </div>
+</section>
+<!-- ==================== MODEL OSI 7 LAYER ==================== -->
+<section id="osi">
+    <h2>Model OSI (Open Systems Interconnection) – 7 Layer</h2>
+    <div class="card">
+        <p>Model OSI adalah model referensi teoretis yang dibuat ISO pada tahun 1984 untuk menstandarisasi fungsi jaringan.</p>
+        
+        <div class="osi-diagram">
+            <div class="osi-layer">7. Application</div>
+            <div class="osi-layer">6. Presentation</div>
+            <div class="osi-layer">5. Session</div>
+            <div class="osi-layer">4. Transport</div>
+            <div class="osi-layer">3. Network</div>
+            <div class="osi-layer">2. Data Link</div>
+            <div class="osi-layer">1. Physical</div>
+        </div>
+
+        <h3>Penjelasan Tiap Lapisan</h3>
+        <table>
+            <tr><th>Lapisan</th><th>Nama</th><th>Fungsi Utama</th><th>Contoh Protokol / Teknologi</th></tr>
+            <tr><td>7</td><td>Application</td><td>Antarmuka pengguna (browser, email client)</td><td>HTTP, FTP, SMTP, DNS, Telnet</td></tr>
+            <tr><td>6</td><td>Presentation</td><td>Terjemahan format data (enkripsi, kompresi, konversi)</td><td>JPEG, SSL/TLS, ASCII, MPEG</td></tr>
+            <tr><td>5</td><td>Session</td><td>Mengelola sesi komunikasi (mulai, jaga, akhiri)</td><td>NetBIOS, RPC, SCP</td></tr>
+            <tr><td>4</td><td>Transport</td><td>Pengiriman end-to-end, segmentasi, flow control</td><td>TCP, UDP</td></tr>
+            <tr><td>3</td><td>Network</td><td>Routing & pengalamatan logis</td><td>IP, ICMP, IPsec, router</td></tr>
+            <tr><td>2</td><td>Data Link</td><td>Framing, alamat fisik (MAC), error detection</td><td>Ethernet, Wi-Fi, Switch, PPP</td></tr>
+            <tr><td>1</td><td>Physical</td><td>Transmisi bit lewat media fisik</td><td>Kabel UTP, fiber optik, Wi-Fi radio, hub</td></tr>
+        </table>
+
+        <button onclick="markAsRead('osi')">Tandai OSI Layer Selesai</button>
+    </div>
+</section>
+
+<!-- ==================== SIMULASI ENKAPSULASI + DEKAPSULASI INTERAKTIF ==================== -->
+<section id="encap">
+    <h2>Simulasi Enkapsulasi & Dekapsulasi Data<br><small>Dua Sudut Pandang: Pengirim vs Penerima</small></h2>
+    <div class="card">
+        <p>Klik tombol “Langkah Berikutnya” untuk melihat bagaimana data <strong>“Hello World”</strong> berubah bentuk dari aplikasi hingga kabel, lalu diterima dan dibuka kembali oleh penerima.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 80px 1fr; gap: 20px; margin: 30px 0; align-items: center;">
+            <!-- KIRI: PENGIRIM (Enkapsulasi) -->
+            <div style="text-align: right;">
+                <h3 style="color:#e74c3c;">Pengirim (Client)</h3>
+                <div class="sim-box" id="sender-box" style="background:#2c3e50; color:#ffdede; text-align:left; direction: ltr;">
+                    Tekan tombol untuk memulai...
+                </div>
+            </div>
+
+            <!-- TENGAH: Kabel / Internet -->
+            <div style="text-align:center; font-size:48px; color:#3498db; font-weight:bold;">
+                Internet
+            </div>
+
+            <!-- KANAN: PENERIMA (Dekapsulasi) -->
+            <div style="text-align: left;">
+                <h3 style="color:#27ae60;">Penerima (Server)</h3>
+                <div class="sim-box" id="receiver-box" style="background:#2c3e50; color:#e8f7e8; text-align:left;">
+                    Menunggu data masuk...
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Kontrol -->
+        <div style="text-align:center; margin:30px 0;">
+            <button class="step-btn" onclick="nextStep()">Langkah Berikutnya</button>
+            <button class="reset-btn" onclick="resetEncap()" style="margin-left:15px;">Reset Simulasi</button>
+        </div>
+
+        <!-- Progress Visual -->
+        <div style="text-align:center; font-weight:bold; color:#2c3e50;" id="step-info">Langkah 0 / 8</div>
+
+        <hr style="margin:40px 0;">
+
+        <button onclick="markAsRead('encap')">Tandai Simulasi Enkapsulasi Selesai</button>
+    </div>
+</section>
+
+<!-- ==================== SIMULASI ENKAPSULASI VISUAL WIRESHARK-STYLE ==================== -->
+<section id="encap">
+    <h2>Simulasi Enkapsulasi & Dekapsulasi Data<br>
+        <small style="color:#7f8c8d;">Header ditampilkan secara visual seperti di Wireshark</small>
+    </h2>
+
+    <div class="card" style="padding:35px;">
+        <p>Klik <strong>“Langkah Berikutnya”</strong> untuk melihat bagaimana pesan <code style="background:#fff3cd;padding:4px 8px;border-radius:4px;">Hello World</code> 
+           berubah menjadi ribuan bit saat dikirim melalui internet — dan kembali lagi utuh di penerima.</p>
+
+        <!-- Layout 2 Kolom + Kabel Tengah -->
+        <div style="display:grid; grid-template-columns:1fr 100px 1fr; gap:30px; margin:40px 0; align-items:start;">
+            
+            <!-- PENGIRIM -->
+            <div>
+                <h3 style="text-align:center; color:#e74c3c; margin-bottom:15px;">Pengirim (192.168.1.10)</h3>
+                <div id="sender-box" class="sim-box" style="height:480px; overflow-y:auto; background:#1e1e2e; color:#a9ffb9; font-size:14px; border:2px solid #e74c3c;">
+                    Tekan tombol untuk memulai enkapsulasi...
+                </div>
+            </div>
+
+            <!-- KABEL / INTERNET -->
+            <div style="text-align:center;">
+                <div style="font-size:60px; color:#3498db; animation:pulse 2s infinite;">Internet</div>
+                <div style="margin-top:20px; font-size:80px;" id="cable-icon">→</div>
+            </div>
+
+            <!-- PENERIMA -->
+            <div>
+                <h3 style="text-align:center; color:#27ae60; margin-bottom:15px;">Penerima (8.8.8.8)</h3>
+                <div id="receiver-box" class="sim-box" style="height:480px; overflow-y:auto; background:#1e1e2e; color:#a9ffb9; font-size:14px; border:2px solid #27ae60;">
+                    Menunggu paket masuk...
+                </div>
+            </div>
+        </div>
+
+        <!-- Kontrol + Info Langkah -->
+        <div style="text-align:center; margin:40px 0;">
+            <button class="step-btn" onclick="nextStep()" style="padding:14px 32px; font-size:18px;">Langkah Berikutnya</button>
+            <button class="reset-btn" onclick="resetEncap()" style="margin-left:20px; padding:14px 24px; font-size:18px;">Reset</button>
+        </div>
+        <div style="text-align:center; font-size:20px; font-weight:bold; color:#2c3e50;" id="step-info">Langkah 0 / 9</div>
+    </div>
+</section>
+
+<section id="quiz">
+    <h2>Quiz TCP/IP – 12 Soal</h2>
+    <div class="card">
+        <form id="quiz-form">
+            <!-- 12 pertanyaan dengan penjelasan -->
+            <div class="quiz-question">
+                <p>1. TCP/IP memiliki berapa lapisan?</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q1" value="a"> 4</label>
+                    <label><input type="radio" name="q1" value="b"> 5</label>
+                    <label><input type="radio" name="q1" value="c"> 7</label>
+                </div>
+                <div class="explanation" id="exp1"></div>
+            </div>
+
+            <div class="quiz-question">
+                <p>2. Protokol yang connectionless dan cepat pada Transport Layer adalah…</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q2" value="a"> TCP</label>
+                    <label><input type="radio" name="q2" value="b"> UDP</label>
+                    <label><input type="radio" name="q2" value="c"> ICMP</label>
+                </div>
+                <div class="explanation" id="exp2"></div>
+            </div>
+
+            <div class="quiz-question">
+                <p>3. Alamat MAC berada di lapisan mana?</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q3" value="a"> Internet</label>
+                    <label><input type="radio" name="q3" value="b"> Transport</label>
+                    <label><input type="radio" name="q3" value="c"> Link</label>
+                </div>
+                <div class="explanation" id="exp3"></div>
+            </div>
+
+            <!-- Tambahkan 9 pertanyaan lagi sesuai pola di atas (lihat script untuk jawaban lengkap) -->
+            <!-- Contoh pertanyaan 4–12 ada di script JS di bawah -->
+
+            <br>
+            <button type="button" onclick="submitQuiz()">Submit & Lihat Penjelasan</button>
+            <p id="quiz-result" style="font-size:1.2em; margin-top:20px;"></p>
+        </form>
+    </div>
+</section>
+
+<section id="progress">
+    <h2>Progres Pembelajaran Anda</h2>
+    <div class="card">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <p id="progress-text">Progres: 0%</p>
+        <button class="reset-btn" onclick="resetAllProgress()">Reset Semua Progres</button>
+    </div>
+</section>
+
+<script>
+// ============= SIMULASI ENKAPSULASI VISUAL SUPER DETAIL =============
+let step = 0;
+
+const visualSteps = [
+    // Langkah 0 – Hanya data aplikasi
+    { 
+        info: "Langkah 1 – Application Layer",
+        sender: `┌─────────────────────────────────────┐
+│           APPLICATION LAYER         │
+│                                     │
+│   Message: "Hello World"            │
+│                                     │
+└─────────────────────────────────────┘`,
+        receiver: "Menunggu data..."
+    },
+
+    // Langkah 1 – Presentation (encoding + TLS)
+    { 
+        info: "Langkah 2 – Presentation Layer (Encoding + TLS)",
+        sender: `┌─────────────────────────────────────┐
+│         PRESENTATION LAYER          │
+│                                     │
+│  UTF-8 encoded + TLS encrypted      │
+│  Ciphertext (contoh):               │
+│  a1f7b9e2... (256 bytes)            │
+└─────────────────────────────────────┘\n\nData asli tetap: "Hello World"`,
+        receiver: "Menunggu..."
+    },
+
+    // Langkah 2 – Session
+    { 
+        info: "Langkah 3 – Session Layer",
+        sender: `┌─────────────────────────────────────┐
+│           SESSION LAYER             │
+│ Session ID     : 0x4F7A2B1C          │
+│ Checkpoint     : Enabled            │
+└─────────────────────────────────────┘\n[Encrypted Data]`,
+        receiver: "Menunggu..."
+    },
+
+    // Langkah 3 – Transport TCP
+    { 
+        info: "Langkah 4 – Transport Layer (TCP Segment)",
+        sender: `┌──────────────────────────────────────────────────────────┐
+│                     TCP HEADER (20 bytes)                │
+├──────────────┬──────────────────────┬────────────────────┤
+│ Source Port  │ 54321                │                    │
+│ Dest. Port   │ 443 (HTTPS)          │                    │
+│ Sequence No  │ 1001                 │                    │
+│ Ack No       │ 0                    │                    │
+│ Flags        │ SYN                  │                    │
+│ Window       │ 64240                │                    │
+│ Checksum     │ 0x8f9c               │                    │
+│ Urgent Ptr   │ 0                    │                    │
+└──────────────┴──────────────────────┴────────────────────┘
+[Encrypted Payload: "Hello World"]`,
+        receiver: "Menunggu segmen TCP..."
+    },
+
+    // Langkah 4 – Network IP
+    { 
+        info: "Langkah 5 – Internet Layer (IP Packet)",
+        sender: `┌────────────────────────────────────────────────────────────┐
+│                       IP HEADER (20 bytes)                 │
+├───────┬───────┬─────────────────────────────────────────────┤
+│ Ver   │ 4     │ Header Length: 5 (20 bytes)                 │
+│ TOS   │ 0x00  │ Total Length: 296 bytes                     │
+│ ID    │ 0x3f21│ Flags: DF         │ Fragment Offset: 0      │
+│ TTL   │ 128   │ Protocol: 6 (TCP) │ Header Checksum: 0x1a2b │
+│ Source IP         │ 192.168.1.10                              │
+│ Destination IP    │ 8.8.8.8                                   │
+└───────────────────┴─────────────────────────────────────────────┘
+[TCP Segment + Payload]`,
+        receiver: "Menerima paket IP dari 192.168.1.10..."
+    },
+
+    // Langkah 5 – Data Link Ethernet
+    { 
+        info: "Langkah 6 – Data Link Layer (Ethernet Frame)",
+        sender: `┌─────────────────────────────────────────────────────────────────┐
+│                       ETHERNET FRAME                           │
+├──────────────────────┬──────────────────────┬───────────────────┤
+│ Destination MAC      │ 00:1A:2B:3C:4D:5E    │                   │
+│ Source MAC           │ 00:11:22:33:44:55    │                   │
+│ EtherType            │ 0x0800 (IPv4)        │                   │
+└──────────────────────┴──────────────────────┴───────────────────┘
+[IP Packet]
+└──────────────────── FCS (CRC32): 0x9f8a7b6c ────────────────────┘`,
+        receiver: `Frame Ethernet diterima!
+Dst MAC cocok → diteruskan ke atas`
+    },
+
+    // Langkah 6 – Physical (bit)
+    { 
+        info: "Langkah 7 – Physical Layer – Bit di Kabel",
+        sender: `Bit dikirim ke kabel tembaga/fiber:
+10111001 00101110 11100101 00011100 10101010 ...
+Manchester Encoding → sinyal listrik → switch → router → Internet`,
+        receiver: `Menerima sinyal listrik...
+Konversi kembali ke bit:
+10111001 00101110 11100101 ...`
+    },
+
+    // Langkah 7 – Penerima mulai dekapsulasi
+    { 
+        info: "Langkah 8 – Penerima melakukan Dekapsulasi (Layer 1 → 7)",
+        sender: `Pengirim selesai`,
+        receiver: `Dekapsulasi selesai!
+
+Layer 2 → Buang Ethernet Header & Trailer
+Layer 3 → Baca & buang IP Header (TTL-1)
+Layer 4 → Proses TCP → ACK dikirim balik
+Layer 5-6 → Dekripsi TLS + decode UTF-8
+Layer 7 → Aplikasi menerima pesan asli
+
+Data akhir yang diterima aplikasi:
+"Hello World"
+
+Data sampai UTUH dan SEMPURNA!`
+    },
+
+    // Langkah 8 – Selesai
+    { 
+        info: "SELESAI! Data berhasil dikirim dan diterima tanpa korupsi",
+        sender: `Pengirim menerima ACK
+Koneksi TCP tetap terjaga`,
+        receiver: `Server mengirim response:
+"Hi from Google DNS!"`,
+        cable: "↔"
+    }
+];
+
+function nextStep() {
+    if (step < visualSteps.length) {
+        const s = visualSteps[step];
+
+        document.getElementById('sender-box').innerHTML = '<pre style="margin:0; line-height:1.4;">' + s.sender + '</pre>';
+        document.getElementById('receiver-box').innerHTML = '<pre style="margin:0; line-height:1.4;">' + s.receiver + '</pre>';
+        document.getElementById('step-info').textContent = s.info;
+        document.getElementById('cable-icon').textContent = s.cable || "→";
+
+        // Efek ketikan
+        document.getElementById('sender-box').style.opacity = "0.3";
+        document.getElementById('receiver-box').style.opacity = "0.3";
+        setTimeout(() => {
+            document.getElementById('sender-box').style.opacity = "1";
+            document.getElementById('receiver-box').style.opacity = "1";
+        }, 150);
+
+        step++;
+
+        if (step === visualSteps.length) {
+            setTimeout(() => {
+                alert("Selamat! Anda baru saja menyaksikan perjalanan satu paket data melintasi seluruh lapisan jaringan — persis seperti yang terjadi miliaran kali setiap detik di internet!");
+                markAsRead('encap');
+            }, 1000);
+        }
+    }
+}
+
+function resetEncap() {
+    step = 0;
+    document.getElementById('sender-box').innerHTML = '<pre>Tekan tombol untuk memulai enkapsulasi...</pre>';
+    document.getElementById('receiver-box').innerHTML = '<pre>Menunggu paket masuk...</pre>';
+    document.getElementById('step-info').textContent = 'Langkah 0 / 9';
+    document.getElementById('cable-icon').textContent = 'Internet';
+}
+
+    // ====== SIMULASI ENKAPSULASI DUA ARAH (Pengirim ↔ Penerima) ======
+let encapStep = 0;
+
+const steps = [
+    {
+        info: "Langkah 1: Data dibuat di aplikasi pengirim",
+        sender: "Layer 7 - Application\nData: \"Hello World\"",
+        receiver: "Menunggu..."
+    },
+    {
+        info: "Langkah 2: Presentation → Encoding & Enkripsi",
+        sender: "Layer 6 - Presentation\nData di-encode UTF-8\n(opsional: dienkripsi TLS)",
+        receiver: "Menunggu..."
+    },
+    {
+        info: "Langkah 3: Session → Tambah ID sesi",
+        sender: "Layer 5 - Session\n+ Session-ID: 98765",
+        receiver: "Menunggu..."
+    },
+    {
+        info: "Langkah 4: Transport → Dibungkus TCP/UDP",
+        sender: "Layer 4 - Transport\n┌─────────────────┐\n│ TCP Header      │\n│ Src Port: 54321 │\n│ Dst Port: 80    │\n│ Seq, Ack, Flags │\n└─────────────────┘\nHello World",
+        receiver: "Menunggu..."
+    },
+    {
+        info: "Langkah 5: Network → Dibungkus IP",
+        sender: "Layer 3 - Network\n┌─────────────────┐\n│ IP Header       │\n│ Src: 192.168.1.10│\n│ Dst: 8.8.8.8     │\n└─────────────────┘\n[TCP + Data]",
+        receiver: "Menunggu..."
+    },
+    {
+        info: "Langkah 6: Data Link → Dibungkus Ethernet Frame",
+        sender: "Layer 2 - Data Link\n┌────────────────────┐\n│ Ethernet Header    │\n│ Dst MAC: AA:BB:.. │\n│ Src MAC: 11:22:.. │\n│ Type: 0x0800 (IP)  │\n└────────────────────┘\n[IP Packet]\n└─ FCS (Checksum) ─┘",
+        receiver: "Menunggu frame masuk..."
+    },
+    {
+        info: "Langkah 7: Physical → Bit dikirim lewat kabel",
+        sender: "Layer 1 - Physical\n10111001 00101110 ... (bitstream dikirim)",
+        receiver: "Menerima bit: 10111001 00101110 ..."
+    },
+    {
+        info: "Langkah 8: Penerima mulai dekapsulasi → Data kembali seperti semula!",
+        sender: "Selesai mengirim",
+        receiver: "Layer 1 → Bit diterima\n→ Layer 2: Buang Ethernet Header\n→ Layer 3: Buang IP Header\n→ Layer 4: Baca TCP, urutkan\n→ Layer 5-7: Dekripsi & decode\n\nAkhirnya:\n\"Hello World\"\nData diterima sempurna!"
+    }
+];
+
+function nextStep() {
+    if (encapStep < steps.length) {
+        const s = steps[encapStep];
+        
+        document.getElementById('sender-box').textContent = s.sender;
+        document.getElementById('receiver-box').textContent = s.receiver;
+        document.getElementById('step-info').textContent = s.info;
+
+        // Animasi muncul bertahap
+        document.getElementById('sender-box').style.opacity = "0";
+        document.getElementById('receiver-box').style.opacity = "0";
+        setTimeout(() => {
+            document.getElementById('sender-box').style.opacity = "1";
+            document.getElementById('receiver-box').style.opacity = "1";
+        }, 100);
+
+        encapStep++;
+
+        // Jika sudah selesai semua langkah
+        if (encapStep === steps.length) {
+            setTimeout(() => {
+                alert("Selamat! Data berhasil dikirim dan diterima utuh!\nInilah cara kerja enkapsulasi & dekapsulasi dalam jaringan.");
+                markAsRead('encap'); // otomatis tandai selesai
+            }, 800);
+        }
+    }
+}
+
+function resetEncap() {
+    encapStep = 0;
+    document.getElementById('sender-box').textContent = "Tekan tombol untuk memulai...";
+    document.getElementById('receiver-box').textContent = "Menunggu data masuk...";
+    document.getElementById('step-info').textContent = "Langkah 0 / 8";
+}
+    // ==== DATA PROGRES ====
+    let progress = JSON.parse(localStorage.getItem('tcpip_progress_v2')) || {
+        read: {}, sim: {}, quizScore: 0, quizDone: false
+    };
+
+    // ==== FUNGSI PROGRES ====
+    function markAsRead(section) {
+        progress.read[section] = true;
+        localStorage.setItem('tcpip_progress_v2', JSON.stringify(progress));
+        updateProgress();
+    }
+    function markSimDone(section) {
+        progress.sim[section] = true;
+        localStorage.setItem('tcpip_progress_v2', JSON.stringify(progress));
+        updateProgress();
+    }
+    function updateProgress() {
+        const readCount = Object.values(progress.read).filter(v=>v).length;
+        const simCount = Object.values(progress.sim).filter(v=>v).length;
+        const total = 6 + 4 + 12; // 6 section baca + 4 simulasi + 12 poin quiz
+        const score = readCount*5 + simCount*8 + progress.quizScore;
+        const percent = Math.round((score / total) * 100);
+        document.getElementById('progress-fill').style.width = percent + '%';
+        document.getElementById('progress-text').innerText = `Progres: ${percent}% (${score}/${total} poin)`;
+    }
+
+    // ==== SIMULASI ====
+    let linkSteps = ["", "\n[Ethernet Header]\nDst MAC: 00:1A:2B:3C:4D:5E\nSrc MAC: 00:11:22:33:44:55\nType: 0x0800 (IP)", "\n>>> Frame dikirim ke switch → diteruskan ke tujuan MAC → Sukses!"];
+    let linkIdx = 0;
+    function linkStep(n) { linkIdx = n; document.getElementById('link-sim').textContent = linkSteps.slice(0,n).join('\n'); if(n===2) markSimDone('link'); }
+
+    let ipSteps = ["Paket IP dibuat:\nSrc IP: 192.168.1.10\nDst IP: 8.8.8.8\nTTL: 64", 
+        "Router 1 menerima → TTL menjadi 63 → dikirim ke Router 2", 
+        "Router 2 menerima → TTL menjadi 62 → dikirim ke Google Edge", 
+        "Paket sampai ke 8.8.8.8! Reply ICMP dibuat."];
+    let ipIdx = 0;
+    function ipStep(n) { ipIdx = n; document.getElementById('ip-sim').textContent = ipSteps.slice(0,n).join('\n\n'); if(n===4) markSimDone('ip'); }
+
+    let tcpSteps = ["Client → Server: SYN (seq=1000)", "Server → Client: SYN-ACK (seq=5000, ack=1001)", "Client → Client: ACK (ack=5001)\nKoneksi terbentuk!", "Client → Server: Data “Hello Server”", "Client → Server: FIN", "Server → Client: ACK + FIN", "Client → Server: ACK → Koneksi ditutup"];
+    let tcpIdx = 0;
+    function tcpStep(n) { tcpIdx = n; document.getElementById('tcp-sim').textContent = tcpSteps.slice(0,n).join('\n'); if(n===7) markSimDone('tcp'); }
+
+    function httpStep(n) {
+        if(n===1) document.getElementById('http-sim').textContent = "GET /index.html HTTP/1.1\nHost: example.com\nUser-Agent: Mozilla...";
+        if(n===2) document.getElementById('http-sim').textContent += "\n\nHTTP/1.1 200 OK\nContent-Type: text/html\n\n<html>...</html>";
+        if(n===2) markSimDone('http');
+    }
+
+    function resetSim(id) { document.getElementById(id).textContent = '';
+
+    // ==== QUIZ (12 pertanyaan + penjelasan) ====
+    const quizAnswers = [
+        {q:1, ans:"a", exp:"TCP/IP memiliki 4 lapisan: Application, Transport, Internet, Link."},
+        {q:2, ans:"b", exp:"UDP adalah connectionless dan lebih cepat karena tidak ada handshake atau retransmisi."},
+        {q:3, ans:"c", exp:"Alamat MAC (hardware address) digunakan di Link Layer (Ethernet)."},
+        {q:4, ans:"a", exp:"Three-way handshake: SYN → SYN-ACK → ACK"},
+        {q:5, ans:"b", exp:"Port 80 = HTTP, 443 = HTTPS, 25 = SMTP, 53 = DNS"},
+        {q:6, ans:"c", exp:"TTL (Time To Live) mencegah paket berputar selamanya di jaringan."},
+        {q:7, ans:"a", exp:"IPv6 menggunakan alamat 128-bit (contoh: 2001:0db8::1)"},
+        {q:8, ans:"b", exp:"ICMP digunakan untuk pesan error & diagnostik (ping)"},
+        {q:9, ans:"a", exp:"Flow control TCP menggunakan sliding window"},
+        {q:10, ans:"c", exp:"DNS menerjemahkan nama domain ke IP"},
+        {q:11, ans:"b", exp:"HTTPS = HTTP + TLS/SSL encryption"},
+        {q:12, ans:"a", exp:"Enkapsulasi: Data → Segment TCP → Paket IP → Frame Ethernet"}
+    ];
+
+    function submitQuiz() {
+        let score = 0;
+        quizAnswers.forEach(item => {
+            const selected = document.querySelector(`input[name="q${item.q}"]:checked`);
+            const expDiv = document.getElementById(`exp${item.q}`);
+            if(selected && selected.value === item.ans){
+                score++;
+                expDiv.innerHTML = `<span class="correct">Benar!</span> ${item.exp}`;
+            } else if(selected){
+                expDiv.innerHTML = `<span class="wrong">Salah.</span> Jawaban benar: ${item.ans.toUpperCase()}. ${item.exp}`;
+            } else {
+                expDiv.innerHTML = `<span class="wrong">Tidak dijawab.</span> ${item.exp}`;
+            }
+            expDiv.style.display = "block";
+        });
+        progress.quizScore = score;
+        progress.quizDone = true;
+        localStorage.setItem('tcpip_progress_v2', JSON.stringify(progress));
+        document.getElementById('quiz-result').textContent = `Skor Anda: ${score}/12`;
+        updateProgress();
+    }
+
+    function resetAllProgress() {
+        localStorage.removeItem('tcpip_progress_v2');
+        location.reload();
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            document.querySelector(a.getAttribute('href')).scrollIntoView({behavior: 'smooth'});
+        });
+    });
+    }
+    // Inisialisasi
+    updateProgress();
+</script>
+</body>
+</html>
+    
